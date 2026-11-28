@@ -8,11 +8,13 @@ on [http://localhost:3000](http://localhost:3000)
 
 ## API Client Configuration
 
-Set the API URL in `.env.local` or `cp .env.local.example .env.local`:
+Copy `.env.local.example` to `.env.local` to use the test server, or configure a locally running API and image storage:
 ```
 NEXT_PUBLIC_API_URL=http://localhost:8080
 NEXT_PUBLIC_BASE_S3_URL=http://localhost:9900
 ```
+
+Without `.env.local`, the app defaults to these local addresses. Restart `pnpm dev` after changing environment variables. The API must allow requests from the frontend origin (normally `http://localhost:3000`) through CORS.
 
 ## API Client Generation
 

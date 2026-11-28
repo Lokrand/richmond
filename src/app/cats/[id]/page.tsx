@@ -38,7 +38,7 @@ import makeFirstCharUppercase from '@/utils/makeFirstCharUppercase';
 import { getCatShareData } from '@/utils/shareCat';
 import { auth } from '../../../lib/auth';
 import {
-    catApi, getImagePath, postApi, updatePostImages,
+    catApi, getImagePath, isGifImage, postApi, updatePostImages,
 } from '../../../config';
 import {
     InternalApiCatCatResponse,
@@ -86,6 +86,7 @@ interface CatPageProps {
 type PreviewImage = {
     src: string;
     thumbnailSrc: string;
+    isGif: boolean;
     alt: string;
     label: string;
 };
@@ -122,8 +123,9 @@ const getPostPhotoFile = async (photo: Extract<EditablePostPhoto, { kind: 'exist
 
 const getPostPreviewImages = (post: InternalApiPostPostResponse): PreviewImage[] => {
     const photoUrls = (post.photos ?? []).map((photo) => ({
-        src: getImagePath(photo, 'preview'),
+        src: getImagePath(photo, 'original'),
         thumbnailSrc: getImagePath(photo, 'thumbnail'),
+        isGif: isGifImage(photo),
     })).filter((photo) => photo.src);
 
     return photoUrls.map((photo, index) => ({
@@ -442,7 +444,7 @@ const CatPage = ({ params }: CatPageProps) => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-pink-50 to-blue-50 dark:from-default-100 dark:to-default-200 py-4 px-1">
+        <div className="min-h-screen py-4 px-1">
             <div className="max-w-6xl mx-auto">
                 <Link href="/cats">
                     <Button color="primary" variant="shadow" className="mb-4 ml-4">
@@ -741,8 +743,8 @@ const CatPage = ({ params }: CatPageProps) => {
                                             return postImages.length > 0 && (
                                                 <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
                                                     {postImages.map((photo, index) => (
+                                                        <div key={`${photo.src}-${index}`} className="relative overflow-hidden rounded-lg">
                                                         <Image
-                                                            key={`${photo.src}-${index}`}
                                                             onClick={() => openPostImageModal(postImages, index)}
                                                                 src={photo.thumbnailSrc || photo.src}
                                                                 alt={photo.alt}
@@ -750,8 +752,13 @@ const CatPage = ({ params }: CatPageProps) => {
                                                                 height={480}
                                                                 loading="lazy"
                                                                 decoding="async"
-                                                                className="size-full rounded-lg object-cover"
+                                                                unoptimized={photo.isGif}
+                                                                className="size-full cursor-pointer object-cover transition-transform duration-300 hover:scale-105"
                                                         />
+                                                        {photo.isGif && (
+                                                            <span className="pointer-events-none absolute bottom-2 left-2 rounded-md bg-black/65 px-2 py-1 text-xs font-semibold tracking-wide text-white shadow-sm">GIF</span>
+                                                        )}
+                                                        </div>
                                                     ))}
                                                 </div>
                                             );

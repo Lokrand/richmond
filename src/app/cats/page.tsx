@@ -35,7 +35,7 @@ const Gallery = () => {
 
     if (isPending) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-pink-50 to-blue-50 dark:from-default-100 dark:to-default-200 py-8 px-4">
+            <div className="min-h-screen py-8 px-4">
                 <div className="max-w-6xl mx-auto text-center">
                     <div className="flex justify-center items-center py-12">
                         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary" />
@@ -48,7 +48,7 @@ const Gallery = () => {
 
     if (isError && !data) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-pink-50 to-blue-50 dark:from-default-100 dark:to-default-200 py-8 px-4">
+            <div className="min-h-screen py-8 px-4">
                 <div className="max-w-6xl mx-auto text-center">
                     <div className="bg-danger-50 border border-danger-200 text-danger-700 px-6 py-4 rounded-lg mb-4">
                         Не удалось загрузить пушистиков
@@ -66,7 +66,7 @@ const Gallery = () => {
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-pink-50 to-blue-50 dark:from-default-100 dark:to-default-200 py-8 px-4">
+        <div className="min-h-screen py-8 px-4">
             <div className="max-w-6xl mx-auto">
                 <div className="text-center mb-8">
                     <h1 className="text-3xl font-bold text-primary mb-2">

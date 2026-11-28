@@ -144,7 +144,7 @@ const CatFactsPage = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-pink-50 via-blue-50 to-purple-50 dark:from-default-100 dark:via-default-200 dark:to-default-300 py-6 sm:py-8 px-3 sm:px-4">
+        <div className="min-h-screen py-6 sm:py-8 px-3 sm:px-4">
             <div className="max-w-6xl mx-auto">
                 <div className="text-center mb-8 sm:mb-10">
                     <div className="inline-flex items-center justify-center gap-2 sm:gap-3 mb-3 sm:mb-4">

@@ -9,7 +9,7 @@ import {
 import type { InternalApiPostPostResponse } from './client/models';
 import { InternalApiPostPostResponseFromJSON } from './client/models';
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8099';
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080';
 export const BASE_S3_URL = process.env.NEXT_PUBLIC_BASE_S3_URL ?? 'http://localhost:9900';
 
 export const apiConfig = new Configuration({ basePath: API_URL });
@@ -25,12 +25,24 @@ type ImageMetadata = {
     originalUrl?: string;
     previewUrl?: string;
     thumbnailUrl?: string;
+    type?: string;
+    key?: string;
 };
 
 export type ImageQuality = 'original' | 'preview' | 'thumbnail';
 
+export function isGifImage(image: ImageMetadata | null | undefined) {
+    if (!image) return false;
+    return image.type?.split(';')[0].trim().toLowerCase() === 'image/gif'
+        || [image.originalUrl, image.key, image.url].some((url) => /\.gif(?:[?#]|$)/i.test(url ?? ''));
+}
+
 export function getImagePath(image: ImageMetadata | null | undefined, quality: ImageQuality = 'preview') {
     if (!image) return '';
+
+    if (isGifImage(image) && (image.originalUrl || image.url)) {
+        return getS3Path(image.originalUrl || image.url || '');
+    }
 
     const url = quality === 'original'
         ? image.originalUrl ?? image.previewUrl ?? image.url

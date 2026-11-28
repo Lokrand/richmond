@@ -3,6 +3,19 @@
 
 @custom-variant dark (&:is(.dark *));
 
+body {
+  background-image: radial-gradient(ellipse at 15% 10%, #f9e4e7, transparent 45%),
+    radial-gradient(ellipse at 85% 25%, #e0e9f6, transparent 45%),
+    linear-gradient(145deg, #f7f0ea, #ebeaf5);
+  background-attachment: fixed;
+}
+
+.dark body {
+  background-image: radial-gradient(ellipse at 15% 10%, #342733, transparent 45%),
+    radial-gradient(ellipse at 85% 25%, #202d40, transparent 45%),
+    linear-gradient(145deg, #1d1b25, #161c29);
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

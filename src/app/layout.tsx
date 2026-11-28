@@ -53,7 +53,7 @@ const RootLayout = ({
             <Providers>
                 <Header />
                 <main className="flex-1 w-full">
-                    <div className="max-w-[1280px] w-full mx-auto">
+                    <div className="page-content max-w-[1280px] w-full mx-auto">
                         {children}
                     </div>
                 </main>

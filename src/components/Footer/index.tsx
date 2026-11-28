@@ -1,8 +1,13 @@
 'use client';
 
 import React from 'react';
+import { usePathname } from 'next/navigation';
 
-const Footer = () => (
+const Footer = () => {
+    const pathname = usePathname();
+    if (pathname === '/neurocats') return null;
+
+    return (
     <footer
         className="
         mt-auto
@@ -24,6 +29,7 @@ const Footer = () => (
             Все коты любимы ❤️
         </div>
     </footer>
-);
+    );
+};
 
 export default Footer;

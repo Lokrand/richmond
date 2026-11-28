@@ -3,6 +3,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.page-content:has(> .neurocats-page) {
+  max-width: none;
+}
+
 #new-cat-form input[type="number"] {
   -moz-appearance: textfield;
   appearance: textfield;

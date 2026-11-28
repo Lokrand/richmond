@@ -7,6 +7,7 @@ const ROUTE_TITLES: Record<string, string> = {
     '/': 'Пушистик дня',
     '/new-cat': 'Добавить пушистика',
     '/cats': 'Наши Пушистики',
+    '/neurocats': 'Нейрокоты',
 };
 
 const DEFAULT_TITLE = 'Пушистик дня';

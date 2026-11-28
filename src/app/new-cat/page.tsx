@@ -17,6 +17,7 @@ import { catApi } from '../../config';
 import { auth } from '../../lib/auth';
 import { InternalApiCatCreateCatRequest } from '../../client';
 import { catQueryKeys } from '../../hooks/useCatData';
+import { getGalleryPhotoError } from './galleryValidation';
 
 const NewCat = () => {
     const router = useRouter();
@@ -84,6 +85,9 @@ const NewCat = () => {
         }));
         setGalleryPhotos((prev) => [...prev, ...newPhotos]);
         setError('');
+        if (newPhotos.length > 0) {
+            setFieldErrors((prev) => ({ ...prev, galleryPhotos: '' }));
+        }
 
         if (galleryPhotosInputRef.current) {
             galleryPhotosInputRef.current.value = '';
@@ -144,6 +148,10 @@ const NewCat = () => {
         }
         if (!titlePhoto) {
             errors.titlePhoto = 'Добавьте главное фото';
+        }
+        const galleryError = getGalleryPhotoError(galleryPhotos.length);
+        if (galleryError) {
+            errors.galleryPhotos = galleryError;
         }
 
         setFieldErrors(errors);
@@ -371,7 +379,7 @@ const NewCat = () => {
                         <div className="space-y-4">
                             <div className="flex items-center justify-between">
                                 <label className="text-sm font-medium text-foreground">
-                                    Фото галереи
+                                    Фото галереи *
                                     {' '}
                                     {galleryPhotos.length > 0 && `(${galleryPhotos.length})`}
                                 </label>
@@ -381,6 +389,8 @@ const NewCat = () => {
                                     size="sm"
                                     onClick={triggerGalleryPhotosInput}
                                     type="button"
+                                    aria-invalid={!!fieldErrors.galleryPhotos}
+                                    aria-describedby={fieldErrors.galleryPhotos ? 'gallery-photos-error' : undefined}
                                 >
                                     📷 Добавить фото в галерею
                                 </Button>
@@ -393,6 +403,10 @@ const NewCat = () => {
                                     className="hidden"
                                 />
                             </div>
+
+                            {fieldErrors.galleryPhotos && (
+                                <p id="gallery-photos-error" role="alert" className="text-danger text-sm">{fieldErrors.galleryPhotos}</p>
+                            )}
 
                             {galleryPhotos.length > 0 && (
                                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">

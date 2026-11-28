@@ -12,6 +12,7 @@ import usePageTitle from '../../hooks/usePageTitle';
 import { useLogout, useUser } from '../../hooks/useUser';
 import LoginModal from '../LoginModal';
 import RegisterModal from '../RegisterModal';
+import ThemeToggle from '../ThemeToggle';
 
 const Header = () => {
     const pathname = usePathname();
@@ -27,6 +28,7 @@ const Header = () => {
         { href: '/', label: 'Пушистик дня' },
         { href: '/cats', label: 'Галерея' },
         { href: '/facts', label: 'Факты' },
+        { href: '/neurocats', label: 'Нейрокоты' },
         { href: '/new-cat', label: 'Добавить пушистика' },
     ];
 
@@ -70,7 +72,7 @@ const Header = () => {
                             type="button"
                             aria-label={isMenuOpen ? 'Закрыть меню' : 'Открыть меню'}
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
-                            className="sm:hidden rounded-lg p-2 text-foreground/70 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="lg:hidden rounded-lg p-2 text-foreground/70 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                             {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
                         </button>
@@ -84,9 +86,10 @@ const Header = () => {
                         >
                             Пушистик дня 🐾
                         </Link>
+                        <ThemeToggle />
                     </div>
 
-                    <div className="hidden sm:flex items-center gap-6">
+                    <div className="hidden lg:flex items-center gap-6">
                         {links.map(({ href, label }) => (
                             <Link
                                 key={href}
@@ -113,7 +116,7 @@ const Header = () => {
                                     variant="bordered"
                                     onClick={handleLogout}
                                     size="sm"
-                                    className="hidden sm:flex"
+                                    className="hidden lg:flex"
                                 >
                                     Выйти
                                 </Button>
@@ -124,7 +127,7 @@ const Header = () => {
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => setIsLoginOpen(true)}
-                                className="hidden sm:flex"
+                                className="hidden lg:flex"
                             >
                                 Войти
                             </Button>
@@ -133,7 +136,7 @@ const Header = () => {
                 </nav>
 
                <div
-                    className={`sm:hidden absolute left-0 right-0 top-full overflow-hidden rounded-b-2xl
+                    className={`lg:hidden absolute left-0 right-0 top-full overflow-hidden rounded-b-2xl
                         grid transition-[grid-template-rows] duration-300 ease-out
                         ${isMenuOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}
                     `}

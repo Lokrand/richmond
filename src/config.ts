@@ -6,8 +6,11 @@ import {
     PostApi,
     UserApi,
 } from './client';
-import type { InternalApiPostPostResponse } from './client/models';
-import { InternalApiPostPostResponseFromJSON } from './client/models';
+import type { InternalApiCatCatResponse, InternalApiPostPostResponse } from './client/models';
+import {
+    InternalApiCatCatResponseFromJSON,
+    InternalApiPostPostResponseFromJSON,
+} from './client/models';
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080';
 export const BASE_S3_URL = process.env.NEXT_PUBLIC_BASE_S3_URL ?? 'http://localhost:9900';
@@ -19,6 +22,25 @@ export const fileApi = new FileApi(apiConfig);
 export const healthApi = new HealthApi(apiConfig);
 export const postApi = new PostApi(apiConfig);
 export const userApi = new UserApi(apiConfig);
+
+export const getCatOfWeek = async (): Promise<InternalApiCatCatResponse | null> => {
+    const response = await fetch(`${API_URL}/api/v1/cat/of-week`, { cache: 'no-store' });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`Failed to load cat of the week: ${response.status}`);
+    return InternalApiCatCatResponseFromJSON(await response.json());
+};
+
+export const setCatOfWeek = async (
+    id: number,
+    authorization: string,
+): Promise<InternalApiCatCatResponse> => {
+    const response = await fetch(`${API_URL}/api/v1/cat/${id}/of-week`, {
+        method: 'PUT',
+        headers: { Authorization: authorization },
+    });
+    if (!response.ok) throw new Error(`Failed to set cat of the week: ${response.status}`);
+    return InternalApiCatCatResponseFromJSON(await response.json());
+};
 
 type ImageMetadata = {
     url?: string;

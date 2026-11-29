@@ -7,6 +7,7 @@ export interface TyCat {
   breed: string;
   habits: string[];
   description: string;
+  isCatOfWeek?: boolean;
   logo_path: string;
   logo_original_path?: string;
   gallery: string[];

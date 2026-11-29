@@ -25,7 +25,7 @@ const Header = () => {
     const userLogin = user?.login ?? '';
 
     const links = [
-        { href: '/', label: 'Пушистик дня' },
+        { href: '/', label: 'Кот недели' },
         { href: '/cats', label: 'Галерея' },
         { href: '/facts', label: 'Факты' },
         { href: '/neurocats', label: 'Нейрокоты' },
@@ -84,7 +84,7 @@ const Header = () => {
                             href="/"
                             className="font-bold text-foreground text-lg tracking-wide"
                         >
-                            Пушистик дня 🐾
+                            Кот недели 🐾
                         </Link>
                         <ThemeToggle />
                     </div>

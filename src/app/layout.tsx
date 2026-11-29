@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: 'Пушистик дня',
+    title: 'Кот недели',
     description: 'Приложение о любимых котиках',
     manifest: '/manifest.webmanifest',
     icons: {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     },
     appleWebApp: {
         capable: true,
-        title: 'Пушистик дня',
+        title: 'Кот недели',
         statusBarStyle: 'default',
     },
 };

@@ -27,6 +27,7 @@ import {
  * @interface InternalApiCatCatResponse
  */
 export interface InternalApiCatCatResponse {
+    isCatOfWeek?: boolean;
     /**
      * 
      * @type {string}
@@ -111,6 +112,7 @@ export function InternalApiCatCatResponseFromJSONTyped(json: any, ignoreDiscrimi
         return json;
     }
     return {
+        'isCatOfWeek': json['isCatOfWeek'] == null ? undefined : json['isCatOfWeek'],
         
         'birthDate': json['birthDate'] == null ? undefined : json['birthDate'],
         'breed': json['breed'] == null ? undefined : json['breed'],
@@ -136,6 +138,7 @@ export function InternalApiCatCatResponseToJSONTyped(value?: InternalApiCatCatRe
     }
 
     return {
+        'isCatOfWeek': value['isCatOfWeek'],
         
         'birthDate': value['birthDate'],
         'breed': value['breed'],

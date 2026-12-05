@@ -444,7 +444,7 @@ const CatPage = ({ params }: CatPageProps) => {
     };
 
     return (
-        <div className="min-h-screen py-4 px-1">
+        <div className="min-h-screen px-0 py-2 sm:px-1 sm:py-4">
             <div className="max-w-6xl mx-auto">
                 <Link href="/cats">
                     <Button color="primary" variant="shadow" className="mb-4 ml-4">
@@ -452,11 +452,11 @@ const CatPage = ({ params }: CatPageProps) => {
                     </Button>
                 </Link>
 
-                <Card className="flex flex-col items-center sm:items-start sm:flex-row gap-4 p-4 mb-8 shadow-xl rounded-2xl bg-white/70 dark:bg-default-50 backdrop-blur-md border border-default-200 dark:border-default-100">
+                <Card className="flex flex-col items-center gap-3 p-2 mb-6 shadow-xl rounded-2xl bg-white/70 dark:bg-default-50 backdrop-blur-md border border-default-200 dark:border-default-100 sm:items-start sm:flex-row sm:gap-4 sm:p-4 sm:mb-8">
                     {hasLogo ? (
                         <Image
                             src={cat.logo_path}
-                            className="shadow-lg rounded-xl object-cover w-100 h-100 hover:opacity-90 transition-opacity"
+                            className="w-full max-w-[25rem] aspect-square rounded-xl object-cover shadow-lg transition-opacity hover:opacity-90 sm:w-100 sm:h-100"
                             width={400}
                             height={400}
                             alt={cat.name}

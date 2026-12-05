@@ -25,7 +25,7 @@ const Header = () => {
     const userLogin = user?.login ?? '';
 
     const links = [
-        { href: '/', label: 'Кот недели' },
+        { href: '/', label: 'Пушистик дня' },
         { href: '/cats', label: 'Галерея' },
         { href: '/facts', label: 'Факты' },
         { href: '/neurocats', label: 'Нейрокоты' },
@@ -84,7 +84,7 @@ const Header = () => {
                             href="/"
                             className="font-bold text-foreground text-lg tracking-wide"
                         >
-                            Кот недели 🐾
+                            Пушистик дня 🐾
                         </Link>
                         <ThemeToggle />
                     </div>
@@ -135,9 +135,18 @@ const Header = () => {
                     </div>
                 </nav>
 
+                {isMenuOpen && (
+                    <button
+                        type="button"
+                        aria-label="Закрыть меню"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="fixed inset-x-0 bottom-0 top-16 z-0 bg-black/20 lg:hidden"
+                    />
+                )}
+
                <div
                     className={`lg:hidden absolute left-0 right-0 top-full overflow-hidden rounded-b-2xl
-                        grid transition-[grid-template-rows] duration-300 ease-out
+                        z-10 grid transition-[grid-template-rows] duration-300 ease-out
                         ${isMenuOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}
                     `}
                 >

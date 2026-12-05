@@ -42,9 +42,9 @@ const Gallery = () => {
     const handleSetCatOfWeek = async (catId: number, catName: string) => {
         try {
             await setCatOfWeekMutation.mutateAsync(catId);
-            toast.success(`${catName} теперь кот недели`);
+            toast.success(`${catName} теперь пушистик дня`);
         } catch {
-            toast.error('Не удалось назначить кота недели');
+            toast.error('Не удалось назначить пушистика дня');
         }
     };
 
@@ -138,7 +138,7 @@ const Gallery = () => {
                                         isLoading={setCatOfWeekMutation.isPending}
                                         onClick={() => handleSetCatOfWeek(cat.id, cat.name)}
                                     >
-                                        {`Сделать котом недели${cat.isCatOfWeek ? ' ✓' : ''}`}
+                                        {`Сделать пушистиком дня${cat.isCatOfWeek ? ' ✓' : ''}`}
                                     </Button>
                                 )}
                             </div>

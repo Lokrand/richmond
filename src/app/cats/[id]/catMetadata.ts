@@ -1,5 +1,17 @@
 import type { Metadata } from 'next';
 
+export const getCatImageMetadataUrl = (
+    apiUrl: string,
+    key: string | undefined,
+    fallbackUrl: string,
+): string => {
+    if (key) {
+        const encodedKey = key.split('/').map(encodeURIComponent).join('/');
+        return `${apiUrl}/api/v1/file/${encodedKey}?quality=preview`;
+    }
+    return fallbackUrl;
+};
+
 export const getCatMetadata = (name: string | undefined, imageUrl: string): Metadata => {
     const title = name?.trim() || 'Пушистик дня';
     const description = name?.trim()

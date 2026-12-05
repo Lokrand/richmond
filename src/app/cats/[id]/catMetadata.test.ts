@@ -1,6 +1,20 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getCatMetadata } from './catMetadata.ts';
+import { getCatImageMetadataUrl, getCatMetadata } from './catMetadata.ts';
+
+test('uses the public file endpoint for social preview images', () => {
+    assert.equal(
+        getCatImageMetadataUrl('https://api.example.com', 'cat/12/photo file.jpg', 'https://s3.example.com/fallback.jpg'),
+        'https://api.example.com/api/v1/file/cat/12/photo%20file.jpg?quality=preview',
+    );
+});
+
+test('falls back to the stored image URL when a legacy photo has no key', () => {
+    assert.equal(
+        getCatImageMetadataUrl('https://api.example.com', undefined, 'https://s3.example.com/fallback.jpg'),
+        'https://s3.example.com/fallback.jpg',
+    );
+});
 
 test('uses the cat name and main photo in social previews', () => {
     const metadata = getCatMetadata('Барсик', 'https://images.example.com/cat.jpg');
